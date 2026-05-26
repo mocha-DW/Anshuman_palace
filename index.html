@@ -1,0 +1,287 @@
+import { useState } from 'react';
+
+export default function AnshumanPalaceWebsite() {
+  const bookedDates = ['2026-06-10', '2026-06-15', '2026-06-22'];
+  const [selectedDate, setSelectedDate] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleDateChange = (e) => {
+    const chosenDate = e.target.value;
+    setSelectedDate(chosenDate);
+
+    if (bookedDates.includes(chosenDate)) {
+      setMessage('❌ This date is already booked. Please choose another date.');
+    } else {
+      setMessage('✅ Date is available for booking.');
+    }
+  };
+  return (
+    <div className="min-h-screen bg-white text-black font-sans overflow-x-hidden">
+      {/* Navbar */}
+      <header className="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-lg border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+          <h1 className="text-2xl font-bold tracking-wider text-yellow-400">
+            ANSHUMAN PALACE
+          </h1>
+
+          <nav className="hidden md:flex gap-8 text-sm uppercase tracking-wider">
+            <a href="#home" className="hover:text-yellow-400 transition">Home</a>
+            <a href="#about" className="hover:text-yellow-400 transition">About</a>
+            <a href="#services" className="hover:text-yellow-400 transition">Events</a>
+            <a href="#gallery" className="hover:text-yellow-400 transition">Gallery</a>
+            <a href="#contact" className="hover:text-yellow-400 transition">Contact</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="relative h-screen flex items-center justify-center text-center px-6"
+      >
+        <div className="absolute inset-0">
+          <img
+            src="https://content3.jdmagicbox.com/v2/comp/amravati/b4/9999px721.x721.260211144315.f6b4/catalogue/anshuman-palace-vmv-road-amravati-banquet-halls-3gozdm0kxy.jpg"
+            alt="Marriage Hall"
+            className="w-full h-full object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-white"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl">
+          <p className="uppercase tracking-[8px] text-yellow-400 mb-4 text-sm">
+            Luxury Marriage & Banquet Hall
+          </p>
+
+          <h2 className="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
+            Celebrate Every Moment in Style
+          </h2>
+
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+            Weddings, Receptions, Birthday Parties, Corporate Events, Engagements,
+            Family Functions & Grand Celebrations — all under one luxurious roof.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <button className="bg-yellow-400 text-black px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
+              Book Your Event
+            </button>
+
+            <button className="border border-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-black transition">
+              Explore Hall
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="py-24 px-6 bg-gray-100">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+          <div>
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Banquet Hall"
+              className="rounded-3xl shadow-2xl"
+            />
+          </div>
+
+          <div>
+            <p className="text-yellow-400 uppercase tracking-[5px] mb-3 text-sm">
+              About Us
+            </p>
+
+            <h3 className="text-4xl font-bold mb-6 leading-tight">
+              Premium Venue For Every Celebration
+            </h3>
+
+            <p className="text-gray-600 leading-8 mb-6">
+              Anshuman Palace is a modern marriage hall and banquet venue designed
+              to make your celebrations unforgettable. With elegant interiors,
+              spacious seating, premium decoration, lighting, catering support,
+              and professional event arrangements, we create magical moments for
+              every occasion.
+            </p>
+
+            <div className="grid grid-cols-2 gap-6 mt-8">
+              <div className="bg-white border border-gray-200 rounded-2xl p-6">
+                <h4 className="text-3xl font-bold text-yellow-400">1500+</h4>
+                <p className="text-gray-600 mt-2">Guest Capacity</p>
+              </div>
+
+              <div className="bg-white border border-gray-200 rounded-2xl p-6">
+                <h4 className="text-3xl font-bold text-yellow-400">24/7</h4>
+                <p className="text-gray-600 mt-2">Event Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-24 px-6 bg-white">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-yellow-400 uppercase tracking-[5px] mb-3 text-sm">
+            Our Events
+          </p>
+
+          <h3 className="text-5xl font-bold mb-16">
+            Perfect Venue For Every Occasion
+          </h3>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'Wedding Ceremony',
+                image:
+                  'https://content3.jdmagicbox.com/v2/comp/amravati/b4/9999px721.x721.260211144315.f6b4/catalogue/anshuman-palace-vmv-road-amravati-banquet-halls-3gozdm0kxy.jpg',
+              },
+              {
+                title: 'Birthday Parties',
+                image:
+                  'https://content3.jdmagicbox.com/v2/comp/amravati/b4/9999px721.x721.260211144315.f6b4/catalogue/anshuman-palace-vmv-road-amravati-banquet-halls-j36tmn8oj2.jpg',
+              },
+              {
+                title: 'Corporate Events',
+                image:
+                  'https://content3.jdmagicbox.com/v2/comp/amravati/b4/9999px721.x721.260211144315.f6b4/catalogue/anshuman-palace-vmv-road-amravati-banquet-halls-f3kv57yxc9.jpg',
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="group relative rounded-3xl overflow-hidden border border-gray-200 hover:border-yellow-400 transition"
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="h-96 w-full object-cover group-hover:scale-110 transition duration-700"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+
+                <div className="absolute bottom-8 left-8">
+                  <h4 className="text-2xl font-bold">{item.title}</h4>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="py-24 px-6 bg-gray-100">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-yellow-400 uppercase tracking-[5px] mb-3 text-sm">
+            Gallery
+          </p>
+
+          <h3 className="text-5xl font-bold mb-16">
+            Beautiful Memories Captured
+          </h3>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              'https://content.jdmagicbox.com/v2/comp/amravati/b4/9999px721.x721.260211144315.f6b4/catalogue/anshuman-palace-vmv-road-amravati-banquet-halls-m7x9xfw77z.jpg',
+              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlikpwhYTYu9QnTo3TqzawsKn2Kt1OtZnvx-3GF_qydlxkENmFBHXAnyE&s',
+              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWozAmWRt7GrkGI4A2t51RjXkOtEf1Yp2q0uacMSjhUtCZ1P1ujdh1u-E&s',
+              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDoIlUQRBBTfsqc2oJehqDBZ3Vprf6LZO4tVvfe8xvAQ&s',
+              'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1974&auto=format&fit=crop',
+              'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1974&auto=format&fit=crop',
+            ].map((img, i) => (
+              <div key={i} className="overflow-hidden rounded-3xl group">
+                <img
+                  src={img}
+                  alt="Event"
+                  className="h-72 w-full object-cover group-hover:scale-110 transition duration-700"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="py-24 px-6 bg-white">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="text-yellow-400 uppercase tracking-[5px] mb-3 text-sm">
+            Contact Us
+          </p>
+
+          <h3 className="text-5xl font-bold mb-6">
+            Plan Your Dream Event Today
+          </h3>
+
+          <p className="text-gray-600 mb-12 text-lg">
+            Book Anshuman Palace for weddings, receptions, parties, and grand events.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="border border-gray-200 rounded-3xl p-8 bg-gray-100">
+              <h4 className="text-xl font-bold mb-3 text-yellow-400">Phone</h4>
+              <p className="text-gray-600">+91 7411848119</p>
+            </div>
+
+            <div className="border border-gray-200 rounded-3xl p-8 bg-gray-100">
+              <h4 className="text-xl font-bold mb-3 text-yellow-400">Email</h4>
+              <p className="text-gray-600">anshumanpalace@gmail.com</p>
+            </div>
+
+            <div className="border border-gray-200 rounded-3xl p-8 bg-gray-100">
+              <h4 className="text-xl font-bold mb-3 text-yellow-400">Location</h4>
+              <p className="text-gray-600">Anshuman Palace Banquet, Kathorsa Jakat Naka, Rahatgaon Ring Road, Vmv Road, Amravati-444604, Maharashtra, India</p>
+            </div>
+          </div>
+
+          <form action="https://formspree.io/f/yourformid" method="POST" className="grid gap-6 text-left bg-white p-8 rounded-3xl shadow-xl border border-gray-200">
+            <input
+              type="text"
+              placeholder="Your Name"
+              className="bg-white border border-gray-300 rounded-2xl px-6 py-4 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-300 text-black"
+            />
+
+            <input
+              type="email"
+              placeholder="Your Email"
+              className="bg-white border border-gray-300 rounded-2xl px-6 py-4 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-300 text-black"
+            />
+
+            <input
+              type="date"
+              name="booking_date"
+              value={selectedDate}
+              onChange={handleDateChange}
+              className="bg-white border border-gray-300 rounded-2xl px-6 py-4 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-300 text-black"
+              required
+            />
+
+            {message && (
+              <p className={`font-semibold ${message.includes('already') ? 'text-red-500' : 'text-green-600'}`}>
+                {message}
+              </p>
+            )}
+
+            <textarea
+              rows="5"
+              placeholder="Tell us about your event"
+              className="bg-white border border-gray-300 rounded-2xl px-6 py-4 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-300 text-black"
+            ></textarea>
+
+            <button
+              type="submit"
+              disabled={bookedDates.includes(selectedDate)}
+              className="bg-yellow-400 disabled:bg-gray-400 disabled:cursor-not-allowed text-black font-bold py-4 rounded-2xl hover:scale-[1.02] transition shadow-lg hover:shadow-yellow-300/40"
+            >
+              Send Enquiry
+            </button>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-gray-200 py-8 text-center text-gray-500 bg-white">
+        <p>
+          © 2026 Anshuman Palace | Designed for enfraTech
+        </p>
+      </footer>
+    </div>
+  );
+}
